@@ -128,3 +128,43 @@ svg [data-color] { cursor: pointer; }
     .tools { margin: 6px 0; }
     #palette { grid-template-columns: repeat(12, minmax(0, 1fr)); max-width: 590px; margin-top: 7px; }
 }
+
+.brush-sizes {
+    --progress: 0%;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 240px;
+    max-width: 100%;
+    margin: 12px auto;
+}
+
+.brush-sizes::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 20px;
+    height: 4px;
+    background: linear-gradient(
+        to right,
+        #7754cd var(--progress),
+        #dddddd var(--progress)
+    );
+}
+
+.brush-sizes button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #dddddd;
+}
+
+.brush-sizes button.filled {
+    background: #7754cd;
+    border-color: #7754cd;
+    color: white;
+}
