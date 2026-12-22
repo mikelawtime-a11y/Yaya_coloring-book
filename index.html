@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Coloring Book</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>My Coloring Book</h1>
+        <nav id="pictures" aria-label="Choose a picture">
+            <button data-picture="unicorn">🦄 Unicorn</button>
+            <button data-picture="horse">🐴 Horse</button>
+            <button data-picture="car">🚗 Car</button>
+        </nav>
+
+        <div id="drawing"></div>
+
+        <div class="tools">
+            <button id="auto" aria-pressed="true">✨ Auto color</button>
+            <button id="clear">↻ Clear</button>
+        </div>
+        <div id="palette" aria-label="Choose a color"></div>
+        <p id="message" aria-live="polite">Tap any part of the picture!</p>
+    </main>
+</body>
+</html>
