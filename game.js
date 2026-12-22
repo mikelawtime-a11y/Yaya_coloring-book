@@ -1,6 +1,6 @@
 
 // Brush radius. Change this to make the brush bigger or smaller.
-const brushSize = 25;
+let brushSize = 10;
 
 let regionId = 0;
 
@@ -579,3 +579,34 @@ document.getElementById("clear").onclick = () => {
 // Start the game.
 showPicture(current);
 updateMode();
+
+const brushButtons = [
+    ...document.querySelectorAll("#brushSizes button")
+];
+
+function setBrushSize(size) {
+    brushSize = size;
+
+    const index = brushButtons.findIndex(
+        button => Number(button.dataset.size) === size
+    );
+
+    brushButtons.forEach((button, i) => {
+        button.classList.toggle("filled", i <= index);
+
+        button.setAttribute("aria-pressed", i === index);
+    });
+
+    document.getElementById("brushSizes").style.setProperty(
+        "--progress",
+        `${index / (brushButtons.length - 1) * 100}%`
+    );
+}
+
+brushButtons.forEach(button => {
+    button.onclick = () => {
+        setBrushSize(Number(button.dataset.size));
+    };
+});
+
+setBrushSize(brushSize);
