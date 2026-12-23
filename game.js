@@ -418,7 +418,7 @@ const pictures = {
 
 const savedPictures = {};
 
-let current = "unicorn";
+let current = "rumi";
 let autoColor = true;
 let selectedColor = "#F36B76";
 
