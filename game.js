@@ -295,6 +295,108 @@ function car() {
         + circle(466, 302, 20, "#D5DDE7", "Front wheel");
 }
 
+
+// Original, simplified pop-star portraits for the coloring book.
+function star(cx, cy, radius, color, name) {
+    const points = Array.from({ length: 10 }, (_, i) => {
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+        const r = i % 2 === 0 ? radius : radius * 0.45;
+        return `${cx + Math.cos(angle) * r},${cy + Math.sin(angle) * r}`;
+    }).join(" ");
+
+    return region("polygon", `points="${points}"`, color, name);
+}
+
+function idol(name) {
+    const styles = {
+        rumi: { hair: "#8F67CE", highlight: "#BBA2EE", shirt: "#FFF0B5", jacket: "#A88AE0", skin: "#F6CDAE", sky: "#E9DDFF", accent: "#70BFF2" },
+        zoey: { hair: "#41485D", highlight: "#68728D", shirt: "#FEE0A3", jacket: "#45C6B4", skin: "#F4C59F", sky: "#D9F5EC", accent: "#F9A7DA" },
+        mira: { hair: "#ED7C91", highlight: "#F8A6AF", shirt: "#F6D8EE", jacket: "#DE6D87", skin: "#F6CDAE", sky: "#FFE1E9", accent: "#A88AE0" }
+    };
+
+    const c = styles[name];
+
+    // A simple stage with big stars.
+    let art = region(
+        "rect",
+        'x="0" y="0" width="640" height="400" stroke="none"',
+        c.sky, "Stage background"
+    )
+        + path("M0 351 Q320 326 640 351 L640 400 H0 Z", "#C6B4E9", "Stage floor")
+        + star(93, 82, 29, "#FFD75D", "Left star")
+        + star(547, 91, 35, "#FFD75D", "Right star")
+        + star(523, 286, 22, c.accent, "Small star");
+
+    // Hair behind the face and shoulders: three distinct silhouettes.
+    if (name === "rumi") {
+        art += path("M237 165 C208 138 202 91 239 59 Q281 22 335 37 Q400 29 429 94 Q447 142 407 192 L378 230 H250 Z", c.hair, "Hair behind head")
+            + path("M406 151 Q455 146 459 188 Q480 216 461 238 Q482 267 464 291 Q474 322 448 343 L412 329 Q406 306 421 287 Q401 262 418 240 Q398 214 412 191 Z", c.hair, "Long braid")
+            + detail('<path d="M429 176 Q448 190 440 207 M428 229 Q447 244 440 263 M433 282 Q453 297 443 314" fill="none" stroke-width="3"/>');
+    } else if (name === "zoey") {
+        art += circle(229, 64, 34, c.hair, "Left hair bun")
+            + circle(413, 65, 34, c.hair, "Right hair bun")
+            + path("M232 167 Q203 124 222 82 Q247 38 320 39 Q393 38 419 79 Q445 123 411 174 L390 220 H247 Z", c.hair, "Short hair");
+    } else {
+        art += path("M224 108 Q218 36 317 32 Q410 26 433 98 L446 230 Q470 294 448 347 Q424 316 401 303 Q382 335 352 345 L283 285 Q258 330 222 350 Q238 291 213 253 Q189 212 224 108 Z", c.hair, "Long flowing hair")
+            + detail('<path d="M231 178 Q212 264 242 304 M416 175 Q428 243 446 285" fill="none" stroke-width="3"/>');
+    }
+
+    // Neck, jacket, and sleeves, drawn separately for easy coloring.
+    art += path("M294 199 H346 L347 242 Q320 268 293 242 Z", c.skin, "Neck")
+        + path("M261 229 Q235 226 210 250 L183 227 L155 253 Q184 300 231 307 L260 286 Z", c.jacket, "Left sleeve")
+        + path("M379 231 Q412 229 429 261 L455 336 L420 350 L385 297 Z", c.jacket, "Right sleeve")
+        + path("M435 331 Q453 326 465 342 Q470 357 457 365 Q439 371 427 349 Z", c.skin, "Right hand")
+        + path("M275 229 Q320 249 365 229 L397 273 L397 369 H243 L243 273 Z", c.shirt, "Shirt")
+        + path("M275 229 Q248 231 232 259 L232 369 H292 L286 282 Z", c.jacket, "Left jacket panel")
+        + path("M365 229 Q392 231 408 259 L408 369 H348 L354 282 Z", c.jacket, "Right jacket panel")
+        + path("M243 355 H397 V380 H243 Z", "#53556D", "Waistband")
+        + star(320, 306, 20, c.accent, "Shirt star");
+
+    // A microphone in a raised hand.
+    art += path("M164 211 L184 216 L172 257 L152 251 Z", "#8892AE", "Microphone handle")
+        + path("M156 182 Q168 170 181 179 Q194 186 190 201 L184 218 L161 212 Q147 205 151 192 Z", "#626781", "Microphone top")
+        + path("M153 237 Q146 221 159 215 L173 219 Q189 223 182 242 Q172 255 157 250 Z", c.skin, "Left hand");
+
+    // Ears and face.
+    art += circle(234, 156, 17, c.skin, "Left ear")
+        + circle(406, 156, 17, c.skin, "Right ear")
+        + path("M245 102 Q259 64 320 65 Q381 64 395 102 L397 162 Q393 196 357 216 Q320 236 283 216 Q247 196 243 162 Z", c.skin, "Face");
+
+    // Hair in front of the face.
+    if (name === "rumi") {
+        art += path("M231 128 Q215 91 245 59 Q275 28 326 39 Q386 31 411 74 Q426 104 402 138 L383 116 Q355 110 342 85 Q307 116 245 123 L238 149 Z", c.hair, "Purple swept fringe")
+            + path("M258 82 Q285 48 337 53 Q304 62 286 89 Z", c.highlight, "Hair highlight");
+    } else if (name === "zoey") {
+        art += path("M230 130 Q209 92 241 58 Q278 31 324 44 Q369 30 403 62 Q434 92 409 130 L389 112 Q367 109 358 85 Q337 111 307 117 L281 95 Q263 117 242 123 L238 153 Z", c.hair, "Dark bangs")
+            + path("M244 81 Q257 62 278 58 L273 80 L250 99 Z", c.highlight, "Hair shine");
+    } else {
+        art += path("M225 137 Q211 94 243 57 Q276 28 320 40 Q370 26 402 59 Q430 87 414 141 L397 159 L386 117 Q345 105 320 76 Q292 107 250 117 L242 160 Z", c.hair, "Pink center-parted fringe")
+            + path("M250 77 Q271 51 305 53 L285 70 L261 97 Z", c.highlight, "Hair shine");
+    }
+
+    // Facial lines stay visible even when the face is painted.
+    art += detail(`
+        <path d="M266 134 Q280 127 295 134 M345 134 Q360 127 374 134" fill="none" stroke-width="3"/>
+        <ellipse cx="282" cy="150" rx="10" ry="14" fill="#362C53" stroke="none"/>
+        <ellipse cx="358" cy="150" rx="10" ry="14" fill="#362C53" stroke="none"/>
+        <circle cx="285" cy="146" r="3" fill="white" stroke="none"/>
+        <circle cx="361" cy="146" r="3" fill="white" stroke="none"/>
+        <path d="M319 164 Q313 172 322 175 M303 188 Q320 204 337 188" fill="none" stroke-width="3"/>
+    `);
+
+    // Each portrait gets one different accessory.
+    if (name === "rumi") {
+        art += star(395, 99, 13, "#FFD75D", "Star hair clip");
+    } else if (name === "zoey") {
+        art += circle(239, 181, 7, "#FFD75D", "Left earring")
+            + circle(401, 181, 7, "#FFD75D", "Right earring");
+    } else {
+        art += path("M393 110 L411 98 L420 117 L402 129 Z", "#FFD75D", "Diamond hair clip");
+    }
+
+    return art;
+}
+
 // Game elements.
 const drawing = document.getElementById("drawing");
 const palette = document.getElementById("palette");
@@ -308,7 +410,9 @@ const pictureButtons = [
 // Available pictures.
 const pictures = {
     unicorn: pony(true),
-    horse: pony(false),
+    rumi: idol("rumi"),
+    zoey: idol("zoey"),
+    mira: idol("mira"),
     car: car()
 };
 
